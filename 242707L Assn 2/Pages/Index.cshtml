@@ -1,0 +1,59 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home page";
+}
+
+<h2>Welcome to Fresh Farm Market</h2>
+
+@if (Model.CurrentUser != null)
+{
+    <div class="card p-3 shadow">
+
+        <!-- Profile Photo -->
+        @if (!string.IsNullOrEmpty(Model.CurrentUser.PhotoPath))
+        {
+            <img src="@Model.CurrentUser.PhotoPath" width="150" class="img-thumbnail mb-2" />
+        }
+
+        <h4>@Model.CurrentUser.FullName</h4>
+
+        <p><b>Email:</b> @Model.CurrentUser.Email</p>
+        <p><b>Gender:</b> @Model.CurrentUser.Gender</p>
+        <p><b>Mobile No:</b> @Model.CurrentUser.MobileNo</p>
+        <p><b>Delivery Address:</b> @Model.CurrentUser.DeliveryAddress</p>
+        <p><b>About Me:</b> @Model.CurrentUser.AboutMe</p>
+
+        <hr />
+
+        <p><b>Encrypted Credit Card:</b> @Model.CurrentUser.CreditCardEncrypted</p>
+        <p><b>Decrypted Credit Card:</b> @Model.CreditCard</p>
+
+        <div class="mb-2">
+            <label><b>Password:</b></label>
+            <div class="input-group">
+                <input type="password" id="passwordField" class="form-control" value="********" readonly />
+                <button class="btn btn-outline-secondary" type="button" onclick="togglePassword()">
+                    👁
+                </button>
+            </div>
+        </div>
+
+
+    </div>
+}
+else
+{
+    <p>Please login to view your profile.</p>
+}
+
+<script>
+    function togglePassword() {
+        var field = document.getElementById("passwordField");
+        if (field.type === "password") {
+            field.type = "text";
+        } else {
+            field.type = "password";
+        }
+    }
+</script>

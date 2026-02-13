@@ -1,0 +1,156 @@
+@page
+@model _242707L_Assn_2.Pages.RegisterModel
+@{
+}
+<h2>Registration</h2>
+
+<form method="post" enctype="multipart/form-data">
+ <div asp-validation-summary="All" class="text-danger"></div>
+
+ <div class="mb-2">
+ <label>Full Name</label>
+ <input asp-for="Input.FullName" class="form-control" />
+ <span asp-validation-for="Input.FullName" class="text-danger"></span>
+ </div>
+
+ <div class="mb-2">
+ <label>Credit Card No</label>
+ <input asp-for="Input.CreditCardNo" class="form-control" />
+ </div>
+
+ <div class="mb-2">
+ <label>Gender</label>
+ <select asp-for="Input.Gender" class="form-control">
+ <option>Male</option>
+ <option>Female</option>
+ </select>
+ </div>
+
+ <div class="mb-2">
+ <label>Mobile No</label>
+ <input asp-for="Input.MobileNo" class="form-control" />
+ <span asp-validation-for="Input.MobileNo" class="text-danger"></span>
+ </div>
+
+ <div class="mb-2">
+ <label>Delivery Address</label>
+ <textarea asp-for="Input.DeliveryAddress" class="form-control"></textarea>
+ </div>
+
+ <div class="mb-2">
+ <label>Email</label>
+ <input asp-for="Input.Email" class="form-control" />
+ <span asp-validation-for="Input.Email" class="text-danger"></span>
+ </div>
+
+ <div class="mb-2">
+ <label>Password</label>
+ <input asp-for="Input.Password" type="password" class="form-control" id="Input_Password" aria-describedby="pwdStrengthText pwdCriteria" />
+ <small class="text-muted">Min12 chars; include upper, lower, number, special</small>
+
+ <!-- Password strength meter -->
+ <div class="mt-2">
+ <div class="progress" style="height:8px;" aria-hidden="true">
+ <div id="pwdMeter" class="progress-bar" role="progressbar" style="width:0%" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div>
+ </div>
+ <div class="mt-1 d-flex justify-content-between">
+ <span id="pwdStrengthText" class="fw-bold" aria-live="polite">&nbsp;</span>
+ <span id="pwdPercent" class="small text-muted">0%</span>
+ </div>
+
+ <ul class="list-unstyled small mt-2" id="pwdCriteria">
+ <li id="cLength" class="text-muted">- At least12 characters</li>
+ <li id="cLower" class="text-muted">- Lower-case letter (a-z)</li>
+ <li id="cUpper" class="text-muted">- Upper-case letter (A-Z)</li>
+ <li id="cNumber" class="text-muted">- Number (0-9)</li>
+ <li id="cSpecial" class="text-muted">- Special character (e.g. &#64; $ ! % * ? &)</li>
+ </ul>
+ </div>
+
+ <span asp-validation-for="Input.Password" class="text-danger"></span>
+ </div>
+
+ <div class="mb-2">
+ <label>Confirm Password</label>
+ <input asp-for="Input.ConfirmPassword" type="password" class="form-control" />
+ <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+ </div>
+
+ <div class="mb-2">
+ <label>Profile Photo (JPG only)</label>
+ <input asp-for="Input.Photo" type="file" class="form-control" />
+ </div>
+
+ <div class="mb-2">
+ <label>About Me</label>
+ <textarea asp-for="Input.AboutMe" class="form-control"></textarea>
+ </div>
+
+ <script src="https://www.google.com/recaptcha/api.js?render=YOUR_SITE_KEY"></script>
+
+ <button type="submit" class="btn btn-success">Register</button>
+</form>
+
+<partial name="_ValidationScriptsPartial" />
+
+<script>
+(function() {
+ const pwd = document.getElementById('Input_Password');
+ const meter = document.getElementById('pwdMeter');
+ const strengthText = document.getElementById('pwdStrengthText');
+ const percentText = document.getElementById('pwdPercent');
+
+ const cLength = document.getElementById('cLength');
+ const cLower = document.getElementById('cLower');
+ const cUpper = document.getElementById('cUpper');
+ const cNumber = document.getElementById('cNumber');
+ const cSpecial = document.getElementById('cSpecial');
+
+ function scorePassword(value) {
+ if (!value) return0;
+ let score =0;
+ // length contributes up to40 points (2 points per char, cap20 chars =>40)
+ score += Math.min(40, value.length *2);
+ if (/[a-z]/.test(value)) score +=15;
+ if (/[A-Z]/.test(value)) score +=15;
+ if (/\d/.test(value)) score +=15;
+ // use unicode escape for '@' to avoid Razor parsing issues
+ if (/[!\u0040#$%^&*()_+\-=[\]{};':"\\|,.<>/?]/.test(value)) score +=15;
+ return Math.min(100, Math.round(score));
+ }
+
+ function updateCriteria(value) {
+ if (!cLength) return;
+ if (value.length >=12) { cLength.classList.remove('text-muted'); cLength.classList.add('text-success'); } else { cLength.classList.add('text-muted'); cLength.classList.remove('text-success'); }
+ if (/[a-z]/.test(value)) { cLower.classList.remove('text-muted'); cLower.classList.add('text-success'); } else { cLower.classList.add('text-muted'); cLower.classList.remove('text-success'); }
+ if (/[A-Z]/.test(value)) { cUpper.classList.remove('text-muted'); cUpper.classList.add('text-success'); } else { cUpper.classList.add('text-muted'); cUpper.classList.remove('text-success'); }
+ if (/\d/.test(value)) { cNumber.classList.remove('text-muted'); cNumber.classList.add('text-success'); } else { cNumber.classList.add('text-muted'); cNumber.classList.remove('text-success'); }
+ if (/[!\u0040#$%^&*()_+\-=[\]{};':"\\|,.<>/?]/.test(value)) { cSpecial.classList.remove('text-muted'); cSpecial.classList.add('text-success'); } else { cSpecial.classList.add('text-muted'); cSpecial.classList.remove('text-success'); }
+ }
+
+ function updateMeter(value) {
+ const s = scorePassword(value);
+ if (meter) { meter.style.width = s + '%'; meter.setAttribute('aria-valuenow', s); }
+ if (percentText) percentText.textContent = s + '%';
+ if (meter) meter.classList.remove('bg-danger','bg-warning','bg-success');
+ if (s <40) {
+ if (meter) meter.classList.add('bg-danger');
+ if (strengthText) { strengthText.textContent = 'Weak'; strengthText.className = 'fw-bold text-danger'; }
+ } else if (s <80) {
+ if (meter) meter.classList.add('bg-warning');
+ if (strengthText) { strengthText.textContent = 'Moderate'; strengthText.className = 'fw-bold text-warning'; }
+ } else {
+ if (meter) meter.classList.add('bg-success');
+ if (strengthText) { strengthText.textContent = 'Strong'; strengthText.className = 'fw-bold text-success'; }
+ }
+ }
+
+ pwd && pwd.addEventListener('input', function(e) {
+ const v = e.target.value;
+ updateCriteria(v);
+ updateMeter(v);
+ });
+
+ if (pwd && pwd.value) { updateCriteria(pwd.value); updateMeter(pwd.value); }
+})();
+</script>

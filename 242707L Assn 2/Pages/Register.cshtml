@@ -1,0 +1,90 @@
+﻿@page
+@model _242707L_Assn_2.Pages.RegisterModel
+
+<h2>Fresh Farm Market - Registration</h2>
+
+<form method="post" enctype="multipart/form-data">
+    @Html.AntiForgeryToken()
+
+    <div class="mb-2">
+        <label>Full Name</label>
+        <input asp-for="Input.FullName" class="form-control" />
+        <span asp-validation-for="Input.FullName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-2">
+        <label>Credit Card No</label>
+        <input asp-for="Input.CreditCardNo" class="form-control" />
+    </div>
+
+    <div class="mb-2">
+        <label>Gender</label>
+        <select asp-for="Input.Gender" class="form-control">
+            <option>Male</option>
+            <option>Female</option>
+        </select>
+    </div>
+
+    <div class="mb-2">
+        <label>Mobile No</label>
+        <input asp-for="Input.MobileNo" class="form-control" />
+    </div>
+
+    <div class="mb-2">
+        <label>Delivery Address</label>
+        <textarea asp-for="Input.DeliveryAddress" class="form-control"></textarea>
+    </div>
+
+    <div class="mb-2">
+        <label>Email</label>
+        <input asp-for="Input.Email" class="form-control" />
+        <span asp-validation-for="Input.Email" class="text-danger"></span>
+    </div>
+
+    <!-- Password Section -->
+    <div class="mb-2">
+        <label>Password</label>
+        <input asp-for="Input.Password" type="password" class="form-control" />
+        <small class="text-muted">Min 12 chars, upper, lower, number, special</small>
+
+        <div class="mt-2">
+            <div class="progress" style="height:8px;">
+                <div id="pwdMeter" class="progress-bar" role="progressbar" style="width:0%"></div>
+            </div>
+            <div class="mt-1">
+                <span id="pwdStrengthText" class="fw-bold"></span>
+                <span id="pwdPercent" class="ms-2"></span>
+            </div>
+        </div>
+
+        <ul class="list-unstyled mt-2 mb-0">
+            <li id="cLength" class="text-muted">Minimum 12 characters</li>
+            <li id="cLower" class="text-muted">At least 1 lowercase letter</li>
+            <li id="cUpper" class="text-muted">At least 1 uppercase letter</li>
+            <li id="cNumber" class="text-muted">At least 1 number</li>
+            <li id="cSpecial" class="text-muted">At least 1 special character</li>
+        </ul>
+    </div>
+
+    <div class="mb-2">
+        <label>Confirm Password</label>
+        <input asp-for="Input.ConfirmPassword" type="password" class="form-control" />
+    </div>
+
+    <div class="mb-2">
+        <label>Profile Photo (JPG only)</label>
+        <input asp-for="Input.Photo" type="file" class="form-control" accept=".jpg,.jpeg" />
+    </div>
+
+    <div class="mb-2">
+        <label>About Me</label>
+        <textarea asp-for="Input.AboutMe" class="form-control"></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-success">Register</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/register.js"></script>
+}
